@@ -316,9 +316,9 @@ export default function Home() {
   const modes = backendStatus?.available_modes?.length ? backendStatus.available_modes : fallbackModes;
   const selectedModeMeta = modes.find((item) => item.key === selectedMode) ?? modes[0];
   const generateUrl = `${backendUrl}/login?mode=${encodeURIComponent(selectedMode)}`;
-  const pdfHref = report ? `${backendUrl}/api/report/${report.report_id}/pdf` : null;
-  const shareCardHref = report ? `${backendUrl}/api/report/${report.report_id}/share-card.png` : null;
-  const shareStoryHref = report ? `${backendUrl}/api/report/${report.report_id}/story.png` : null;
+  const pdfHref = report ? `${backendUrl}/api/report/${report.report_id}/pdf` : undefined;
+  const shareCardHref = report ? `${backendUrl}/api/report/${report.report_id}/share-card.png` : undefined;
+  const shareStoryHref = report ? `${backendUrl}/api/report/${report.report_id}/story.png` : undefined;
 
   const authModeLabel = backendStatus
     ? backendStatus.spotify_ready
