@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --surface: rgba(7, 19, 10, 0.84);
+  --surface-strong: rgba(2, 10, 4, 0.94);
+  --line: rgba(115, 255, 138, 0.22);
+  --line-strong: rgba(115, 255, 138, 0.42);
+  --text-main: #c7ffd0;
+  --text-dim: #82bc8d;
+  --accent: #73ff8a;
+  --danger: #ff5f5f;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  background:
+    radial-gradient(circle at top, rgba(115, 255, 138, 0.12), transparent 26%),
+    radial-gradient(circle at bottom right, rgba(255, 95, 95, 0.08), transparent 22%),
+    linear-gradient(180deg, #020403 0%, #020806 50%, #010201 100%);
+  color: var(--text-main);
+}
+
+body {
+  font-family: 'IBM Plex Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  background-image: linear-gradient(rgba(115, 255, 138, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(115, 255, 138, 0.03) 1px, transparent 1px);
+  background-size: 54px 54px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(115, 255, 138, 0.24);
+  color: #effff1;
+}
+
+.scanlines::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(rgba(255, 255, 255, 0.015), rgba(255, 255, 255, 0.015));
+  background-size: 100% 3px;
+  mix-blend-mode: screen;
+  opacity: 0.12;
+}
+
+.flicker {
+  animation: flicker 8s infinite;
+}
+
+.blink {
+  animation: blink 1.1s steps(2, start) infinite;
+}
+
+.glow {
+  text-shadow: 0 0 14px rgba(115, 255, 138, 0.35);
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(8, 20, 10, 0.92), rgba(2, 8, 4, 0.92));
+  border: 1px solid var(--line);
+  box-shadow: 0 0 0 1px rgba(115, 255, 138, 0.08), 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+.panel-strong {
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(180deg, rgba(11, 25, 14, 0.96), rgba(3, 10, 5, 0.98));
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 0.98;
+  }
+  93% {
+    opacity: 0.88;
+  }
+  94% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 0.94;
+  }
+  96% {
+    opacity: 1;
+  }
+}
