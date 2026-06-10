@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -32,6 +32,7 @@ import {
   YAxis,
   CartesianGrid,
 } from 'recharts';
+import Loading from './loading';
 
 type Profile = {
   display_name: string;
@@ -163,7 +164,7 @@ type BackendStatus = {
   default_mode?: string;
 };
 
-const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL ?? 'http://127.0.0.1:8000';
+const backendUrl = (process.env.NEXT_PUBLIC_BACKEND_URL ?? 'http://127.0.0.1:8000').replace(/\/$/, '');
 
 const fallbackModes: ModeMeta[] = [
   {
@@ -224,6 +225,14 @@ const featureCards = [
 const metricLabels = ['Emotional Damage', 'Villain Arc', 'Relationship Stability'];
 
 export default function Home() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <SpotifyCrimeDashboard />
+    </Suspense>
+  );
+}
+
+function SpotifyCrimeDashboard() {
   const searchParams = useSearchParams();
   const reportKey = searchParams.get('report_key');
   const modeParam = searchParams.get('mode');
@@ -766,9 +775,10 @@ function ChartPanel({
                   nameKey="label"
                   cx="50%"
                   cy="50%"
-                  outerRadius={88}
-                  innerRadius={42}
+                outerRadius={75}
+                innerRadius={35}
                   paddingAngle={4}
+                label={{ fill: '#a6d7ae', fontSize: 10 }}
                 >
                   {data.map((entry, index) => {
                     const colors = ['#73ff8a', '#b6ff9f', '#4fe47d', '#8eeeb5', '#d3ffe0', '#5ad97a'];
